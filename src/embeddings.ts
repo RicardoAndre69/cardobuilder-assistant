@@ -9,7 +9,7 @@ export async function gerarEmbeddings(textos: string[], taskType: "RETRIEVAL_DOC
     const resposta = await ai.models.embedContent({
       model: "gemini-embedding-001",
       contents: textos.slice(i, i + 50),
-      config: { taskType },
+      config: { taskType, outputDimensionality: 768 },
     });
     vetores.push(...resposta.embeddings!.map((e) => e.values!));
   }
